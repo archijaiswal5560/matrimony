@@ -1,0 +1,1329 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ManaKutumbam — South Indian NRI &amp; VIP Matrimony</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Libertinus+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #9A0F0E;
+      --red-dark: #750B0A;
+      --gold: #D89E29;
+      --gold-soft: #FBF3E2;
+      --ivory: #FFF8EF;
+      --white: #FFFFFF;
+      --ink: #241414;
+      --ink-2: #523E3E;
+      --muted: #84706E;
+      --line: #EDE2D2;
+      --line-gold: rgba(216, 158, 41, 0.45);
+      --shadow-xs: 0 1px 3px rgba(36, 20, 20, 0.05);
+      --shadow-sm: 0 4px 16px rgba(36, 20, 20, 0.06);
+      --shadow-md: 0 14px 34px rgba(36, 20, 20, 0.10);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #FBF2E4;
+      color: var(--ink-2);
+      font-family: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Libertinus Serif', Georgia, serif;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-view { display: none; animation: fadeIn 0.35s var(--ease) both; }
+    .app-view.active { display: block; }
+
+    /* Top App Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(36, 20, 20, 0.05);
+    }
+    .topbar-inner {
+      max-width: 1380px; margin: 0 auto; padding: 0 32px; height: 74px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; cursor: pointer; text-decoration: none; }
+    .brand img { height: 50px; width: auto; display: block; transition: transform 0.25s var(--ease); }
+    .brand:hover img { transform: scale(1.03); }
+
+    .nav {
+      display: flex; align-items: center; gap: 4px;
+      background: var(--ivory); border: 1px solid var(--line);
+      padding: 4px; border-radius: 999px;
+    }
+    .nav-btn {
+      padding: 8px 18px; border: none; background: transparent; border-radius: 999px;
+      font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.25s var(--ease);
+    }
+    .nav-btn:hover { color: var(--red); background: rgba(255,255,255,0.7); }
+    .nav-btn.active {
+      background: var(--red); color: var(--white); font-weight: 700;
+      box-shadow: 0 4px 12px rgba(154, 15, 14, 0.25);
+    }
+    .badge-num {
+      background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 700;
+      padding: 1px 6px; border-radius: 999px; line-height: 1.35;
+    }
+    .nav-btn.active .badge-num { background: var(--white); color: var(--red); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(216,158,41,0.28); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .icon-bell {
+      position: relative; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--ivory); border: 1px solid var(--line); color: var(--ink);
+      display: grid; place-items: center; cursor: pointer; transition: all 0.2s;
+    }
+    .icon-bell:hover { border-color: var(--gold); color: var(--red); }
+    .icon-bell::after {
+      content: ''; position: absolute; top: 8px; right: 9px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--red); border: 1.5px solid var(--white);
+    }
+    .nri-pill {
+      font-size: 12px; font-weight: 700; color: var(--red);
+      background: var(--gold-soft); border: 1px solid var(--line-gold);
+      padding: 6px 13px; border-radius: 999px;
+    }
+    .user-chip {
+      display: flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 3px 12px 3px 3px; border-radius: 999px; border: 1px solid var(--line-gold);
+      background: var(--white); transition: all 0.2s;
+    }
+    .user-chip:hover { box-shadow: 0 4px 12px rgba(216,158,41,0.22); }
+    .user-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid var(--gold); }
+    .user-chip span { font-size: 13px; font-weight: 700; color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-family: inherit; font-weight: 700; font-size: 13.5px;
+      padding: 9px 16px; border-radius: 8px; border: 1px solid transparent;
+      cursor: pointer; transition: all 0.2s var(--ease); white-space: nowrap;
+    }
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-red:hover { background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(154,15,14,0.22); }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-line { background: var(--white); color: var(--ink); border-color: var(--line); }
+    .btn-line:hover { border-color: var(--red); color: var(--red); background: var(--ivory); }
+    .btn-done { background: var(--gold-soft); color: var(--red); border-color: var(--line-gold); cursor: default; }
+
+    /* Editorial Crimson & Gold Hero Strip */
+    .hero-strip {
+      background: linear-gradient(135deg, #9A0F0E 0%, #6E0807 100%);
+      color: var(--ivory);
+      border-bottom: 4px solid var(--gold);
+      padding: 36px 32px;
+    }
+    .hero-strip-inner {
+      max-width: 1380px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #F2CB72; background: rgba(255,248,239,0.1); border: 1px solid rgba(216,158,41,0.5);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero-strip h1 { font-size: clamp(28px, 3.2vw, 40px); color: var(--white); margin-bottom: 8px; }
+    .hero-strip p { color: rgba(255,248,239,0.88); font-size: 15px; max-width: 580px; margin-bottom: 20px; }
+
+    .search-bar {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 10px;
+      background: var(--white); border: 1.5px solid var(--gold); padding: 12px; border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    }
+    .search-field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; padding-left: 2px; }
+    .search-field select {
+      width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line);
+      background: var(--ivory); color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 600;
+    }
+
+    .hero-carousel {
+      position: relative; border-radius: 18px; overflow: hidden; height: 270px;
+      border: 2px solid var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.32);
+    }
+    .carousel-slide {
+      position: absolute; inset: 0; opacity: 0; transform: scale(1.04);
+      transition: opacity 0.65s var(--ease), transform 0.9s var(--ease);
+    }
+    .carousel-slide.active { opacity: 1; transform: scale(1); z-index: 1; }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .carousel-caption {
+      position: absolute; inset: auto 0 0 0; padding: 42px 20px 16px;
+      background: linear-gradient(to top, rgba(20, 6, 6, 0.88) 0%, transparent 100%);
+      color: var(--white);
+    }
+    .carousel-caption b { font-family: 'Libertinus Serif', serif; font-size: 17px; display: block; color: #F2CB72; }
+    .carousel-caption span { font-size: 12.5px; opacity: 0.92; }
+    .carousel-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(24, 10, 10, 0.45); backdrop-filter: blur(6px);
+      color: var(--white); font-size: 15px; cursor: pointer; display: grid; place-items: center;
+      transition: background 0.2s;
+    }
+    .carousel-arrow:hover { background: var(--red); border-color: var(--gold); }
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+    .hero-dots { display: flex; gap: 8px; margin-bottom: 18px; }
+    .h-dot {
+      width: 28px; height: 4px; border-radius: 999px; border: none;
+      background: rgba(255,248,239,0.3); cursor: pointer; transition: all 0.3s var(--ease);
+    }
+    .h-dot.active { width: 52px; background: var(--gold); }
+
+    /* Trust & Stories Showcase */
+    .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .trust-item {
+      background: var(--ivory); border: 1px solid var(--line-gold); border-radius: 12px; padding: 18px;
+    }
+    .trust-item b { display: block; font-family: 'Libertinus Serif', serif; font-size: 17px; color: var(--red); margin-bottom: 4px; }
+    .trust-item span { font-size: 13px; color: var(--ink-2); }
+
+    .stories-crimson {
+      background: linear-gradient(135deg, #9A0F0E 0%, #750B0A 100%);
+      color: var(--ivory); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
+      padding: 44px 32px;
+    }
+    .stories-crimson h2 { color: var(--white); font-size: 26px; margin-bottom: 18px; }
+    .stories-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .story-box {
+      background: rgba(255,248,239,0.09); border: 1px solid rgba(216,158,41,0.45);
+      border-radius: 14px; padding: 22px; color: var(--ivory);
+    }
+    .story-box p { font-size: 14.5px; margin-bottom: 12px; color: rgba(255,248,239,0.92); }
+    .story-box b { color: #F2CB72; font-size: 14px; }
+    .hero-couple-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+    .hero-couple-caption {
+      position: absolute; inset: auto 0 0 0; padding: 28px 18px 14px;
+      background: linear-gradient(to top, rgba(24, 10, 10, 0.85), transparent);
+      color: var(--white);
+    }
+    .hero-couple-caption b { font-family: 'Libertinus Serif', serif; font-size: 16px; display: block; }
+    .hero-couple-caption span { font-size: 12px; opacity: 0.88; }
+
+    /* Container & Workspace */
+    .container { max-width: 1380px; margin: 28px auto 64px; padding: 0 32px; }
+    .workspace { display: grid; grid-template-columns: 285px minmax(0, 1fr); gap: 28px; align-items: start; }
+    .workspace.right-aside { grid-template-columns: minmax(0, 1fr) 310px; }
+
+    .panel {
+      background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px; box-shadow: var(--shadow-xs); margin-bottom: 20px;
+    }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; }
+    .panel-head h2 { font-size: 21px; }
+    .panel-link { font-size: 13px; font-weight: 700; color: var(--red); cursor: pointer; background: none; border: none; font-family: inherit; }
+
+    /* Sidebar Profile */
+    .me-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .me-row img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--gold); }
+    .me-row h3 { font-size: 17px; }
+    .me-row span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .prog-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .prog-track { height: 6px; background: var(--ivory); border-radius: 999px; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--line); }
+    .prog-fill { height: 100%; width: 80%; background: linear-gradient(90deg, var(--red), var(--gold)); }
+
+    .kv-row {
+      display: flex; justify-content: space-between; padding: 9px 0;
+      border-top: 1px solid var(--line); font-size: 13.5px;
+    }
+    .kv-row:first-of-type { border-top: none; }
+    .kv-row b { color: var(--ink); }
+
+    .vip-box {
+      background: var(--red); color: var(--white); border-radius: 14px; padding: 20px;
+      border: 1px solid var(--gold); margin-bottom: 20px;
+    }
+    .vip-box h3 { color: var(--white); font-size: 19px; margin-bottom: 6px; }
+    .vip-box p { font-size: 13px; color: rgba(255,248,239,0.88); margin-bottom: 14px; }
+
+    /* Active Now Spotlight Strip */
+    .spotlight-strip {
+      display: flex; gap: 16px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 20px;
+    }
+    .spot-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 78px; cursor: pointer;
+    }
+    .spot-ring {
+      position: relative; width: 62px; height: 62px; border-radius: 50%; padding: 2.5px;
+      background: linear-gradient(135deg, var(--red), var(--gold));
+    }
+    .spot-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--white); }
+    .spot-online { position: absolute; bottom: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #22A06B; border: 2px solid var(--white); }
+    .spot-item span { font-size: 12px; font-weight: 600; color: var(--ink); text-align: center; }
+
+    /* Real Photo-First Matrimony Cards */
+    .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .profile-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+      cursor: pointer;
+    }
+    .profile-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-gold); }
+
+    .card-photo { position: relative; aspect-ratio: 4 / 4.5; overflow: hidden; background: var(--ivory); }
+    .card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.45s var(--ease); }
+    .profile-card:hover .card-photo img { transform: scale(1.04); }
+    .card-photo.blurred img { filter: blur(13px) scale(1.1); }
+
+    .photo-scrim {
+      position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px;
+      background: linear-gradient(to top, rgba(22, 10, 10, 0.84) 0%, transparent 100%);
+      color: var(--white);
+    }
+    .photo-scrim h3 { color: var(--white); font-size: 19px; margin-bottom: 2px; }
+    .photo-scrim span { font-size: 12px; opacity: 0.9; }
+
+    .pill-match {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(255, 255, 255, 0.95); color: var(--red);
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--line-gold);
+    }
+    .pill-verified {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(34, 160, 107, 0.92); color: var(--white);
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .lock-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(24, 10, 10, 0.25); color: var(--white); text-align: center; padding: 12px;
+    }
+    .lock-center span { background: rgba(255,255,255,0.95); color: var(--ink); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .card-line { font-size: 13px; color: var(--ink-2); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-managed { font-size: 11.5px; font-weight: 600; color: var(--muted); margin: 4px 0 12px; }
+    .card-btns { margin-top: auto; display: flex; gap: 8px; }
+    .card-btns .btn-red { flex: 1; padding: 8px 10px; font-size: 13px; }
+    .card-btns .btn-line { padding: 8px 12px; font-size: 13px; }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 7px 15px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--ivory); color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .chip:hover, .chip.active { background: var(--red); color: var(--white); border-color: var(--red); }
+
+    /* Connection Requests */
+    .subhead-bar {
+      background: var(--white); border-bottom: 1px solid var(--line); padding: 22px 32px;
+    }
+    .subhead-inner {
+      max-width: 1380px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+      font-family: inherit; font-size: 14px; font-weight: 700; color: var(--ink-2); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .tab-btn.active { background: var(--red); color: var(--white); }
+    .tab-btn .cnt { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--ivory); color: var(--red); }
+    .tab-btn.active .cnt { background: rgba(255,255,255,0.22); color: var(--white); }
+
+    .req-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px; margin-bottom: 16px; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    .req-card:hover { border-color: var(--line-gold); box-shadow: var(--shadow-sm); }
+    .req-photo { position: relative; height: 174px; border-radius: 10px; overflow: hidden; }
+    .req-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .note-box { background: var(--ivory); border-left: 3px solid var(--gold); padding: 9px 13px; border-radius: 0 8px 8px 0; font-size: 13px; margin: 10px 0 14px; }
+    .tag-gold { font-size: 11px; font-weight: 700; background: var(--gold-soft); color: var(--red); border: 1px solid var(--line-gold); padding: 2px 9px; border-radius: 999px; }
+
+    /* Chat 3-Pane */
+    .chat-wrap { max-width: 1380px; margin: 24px auto 56px; padding: 0 32px; }
+    .chat-board {
+      display: grid; grid-template-columns: 310px minmax(0, 1fr) 280px;
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; box-shadow: var(--shadow-sm); min-height: 620px;
+    }
+    .chat-list { border-right: 1px solid var(--line); background: #FCF9F4; display: flex; flex-direction: column; }
+    .chat-list-top { padding: 14px; border-bottom: 1px solid var(--line); background: var(--white); }
+    .chat-search { width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--ivory); font-family: inherit; font-size: 13px; margin-bottom: 10px; }
+    .thread { display: flex; gap: 11px; padding: 13px 16px; border-bottom: 1px solid var(--line); cursor: pointer; align-items: center; }
+    .thread:hover { background: var(--white); }
+    .thread.active { background: var(--white); border-left: 3.5px solid var(--red); }
+    .thread img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid var(--gold); flex-shrink: 0; }
+    .chat-center { display: flex; flex-direction: column; }
+    .chat-header { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .chat-stream { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: var(--ivory); max-height: 430px; }
+    .msg { max-width: 72%; display: flex; flex-direction: column; }
+    .msg.in { align-self: flex-start; }
+    .msg.out { align-self: flex-end; align-items: flex-end; }
+    .msg-who { font-size: 11px; font-weight: 700; color: var(--red); margin-bottom: 2px; }
+    .bubble { padding: 10px 14px; border-radius: 14px; font-size: 13.5px; }
+    .msg.in .bubble { background: var(--white); border: 1px solid var(--line); color: var(--ink); border-bottom-left-radius: 4px; }
+    .msg.out .bubble { background: var(--red); color: var(--white); border-bottom-right-radius: 4px; }
+    .ice-bar { padding: 8px 18px; border-top: 1px solid var(--line); display: flex; gap: 8px; overflow-x: auto; background: var(--white); }
+    .ice-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--ivory); font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap; }
+    .ice-btn:hover { border-color: var(--red); color: var(--red); }
+    .composer { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; gap: 10px; background: var(--white); }
+    .composer input { flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--ivory); font-family: inherit; font-size: 13.5px; }
+    .chat-ctx { border-left: 1px solid var(--line); padding: 18px; background: #FCF9F4; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Profile & Pricing */
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .info-box { background: var(--ivory); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .info-box span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .info-box b { font-size: 14px; color: var(--ink); }
+
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+    .toggle-row:first-of-type { border-top: none; }
+    .switch { width: 40px; height: 22px; border-radius: 999px; background: #D8CFC4; border: none; position: relative; cursor: pointer; }
+    .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--white); transition: transform 0.2s; }
+    .switch.on { background: var(--red); }
+    .switch.on::after { transform: translateX(18px); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .plan {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px;
+      display: flex; flex-direction: column; box-shadow: var(--shadow-xs);
+    }
+    .plan.featured { border: 2px solid var(--gold); box-shadow: var(--shadow-md); }
+    .plan.vip { background: var(--red); color: var(--white); border: 2px solid var(--gold); }
+    .plan.vip h3, .plan.vip .price { color: var(--white); }
+    .plan.vip li { color: rgba(255,248,239,0.9); border-top-color: rgba(242,203,114,0.22); }
+    .price { font-family: 'Libertinus Serif', serif; font-size: 38px; font-weight: 700; color: var(--ink); margin: 10px 0 4px; }
+    .plan ul { list-style: none; margin: 16px 0 24px; flex: 1; }
+    .plan li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+
+    /* Footer */
+    footer { background: #4F0706; border-top: 3px solid var(--gold); padding: 36px 32px; color: rgba(255,248,239,0.88); }
+    .footer-inner { max-width: 1380px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
+
+    /* Modal & Toast */
+    .modal-bg { position: fixed; inset: 0; background: rgba(24,10,10,0.55); backdrop-filter: blur(4px); z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: var(--white); border: 1px solid var(--line-gold); border-radius: 16px; max-width: 560px; width: 100%; padding: 24px; box-shadow: var(--shadow-md); }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: var(--ink); color: var(--white);
+      border-left: 4px solid var(--gold); padding: 12px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1100px) {
+      .hero-strip-inner, .workspace, .workspace.right-aside, .chat-board, .pricing-grid { grid-template-columns: 1fr; }
+      .chat-ctx { display: none; }
+      .search-bar { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .topbar-inner, .hero-strip, .container, .subhead-bar, .chat-wrap { padding-left: 16px; padding-right: 16px; }
+      .nav { display: none; }
+      .search-bar, .cards-grid, .req-card, .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" onclick="navigateTo('home')"><img src="assets/logo.png" alt="ManaKutumbam" /></a>
+      <nav class="nav" id="mainNav">
+        <button class="nav-btn active" data-view="home">Home</button>
+        <button class="nav-btn" data-view="connections">Connections <span class="badge-num" id="navConnCount">4</span></button>
+        <button class="nav-btn" data-view="chat">Chat <span class="dot-live"></span></button>
+        <button class="nav-btn" data-view="profile">Profile</button>
+        <button class="nav-btn" data-view="plans">VIP Plans</button>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-bell" onclick="navigateTo('connections')" title="4 pending family requests">&#128276;</button>
+        <span class="nri-pill">Dallas &middot; CST</span>
+        <div class="user-chip" onclick="navigateTo('profile')">
+          <img src="assets/jagadeesh.jpg" alt="Jagadeesh" />
+          <span>Jagadeesh</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HOME FEED ==================== -->
+  <div class="app-view active" id="view-home">
+    <section class="hero-strip">
+      <div class="hero-strip-inner">
+        <div>
+          <div class="eyebrow">South Indian NRI &amp; VIP Matrimony</div>
+          <h1 id="heroTitle" style="transition:opacity 0.25s;">Where two families begin with trust.</h1>
+          <p id="heroSub" style="transition:opacity 0.25s;">Curated Telugu, Tamil, Kannada &amp; Malayalam matches across the US, UK, UAE, and India — verified by families with parent-moderated chat.</p>
+          <div class="hero-dots" id="heroDots">
+            <button class="h-dot active" onclick="goSlide(0)" aria-label="Slide 1"></button>
+            <button class="h-dot" onclick="goSlide(1)" aria-label="Slide 2"></button>
+            <button class="h-dot" onclick="goSlide(2)" aria-label="Slide 3"></button>
+          </div>
+          <form class="search-bar" onsubmit="return false;">
+            <div class="search-field"><label>Looking For</label><select><option>Bride</option><option>Groom</option></select></div>
+            <div class="search-field"><label>Age</label><select><option>23 – 29 yrs</option><option>29 – 35 yrs</option><option>35 – 42 yrs</option></select></div>
+            <div class="search-field"><label>Mother Tongue</label>
+              <select id="langFilter"><option value="all">All Languages</option><option value="Telugu">Telugu</option><option value="Tamil">Tamil</option><option value="Malayalam">Malayalam</option></select>
+            </div>
+            <div class="search-field"><label>Location</label><select><option>Any NRI / India</option><option>USA</option><option>UK &amp; Europe</option><option>India</option></select></div>
+            <button class="btn btn-red" id="searchBtn">Find Matches</button>
+          </form>
+        </div>
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="carousel-slide active">
+            <img src="assets/couple.jpg" alt="Kavya and Arjun" />
+            <div class="carousel-caption"><b>Kavya &amp; Arjun &middot; Hyderabad &harr; Dallas</b><span>"Our parents spoke first in the family chat room."</span></div>
+          </div>
+          <div class="carousel-slide">
+            <img src="assets/harika.jpg" alt="Parents in Chat" />
+            <div class="carousel-caption"><b>Parents-in-Chat &middot; Boston &harr; Hyderabad</b><span>Coordinated video introductions across US &amp; India timezones.</span></div>
+          </div>
+          <div class="carousel-slide">
+            <img src="assets/sravani.jpg" alt="VIP Matchmaking" />
+            <div class="carousel-caption"><b>VIP Concierge &middot; 36-Guna Jathakam</b><span>Dedicated South Indian matchmakers for discreet families.</span></div>
+          </div>
+          <button class="carousel-arrow prev" onclick="stepSlide(-1)" aria-label="Previous">&#8249;</button>
+          <button class="carousel-arrow next" onclick="stepSlide(1)" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="workspace">
+        <!-- Left Rail -->
+        <aside>
+          <div class="panel">
+            <div class="me-row">
+              <img src="assets/jagadeesh.jpg" alt="Jagadeesh Varma" />
+              <div><h3>Jagadeesh Varma</h3><span>MK104582 &middot; NRI Member</span></div>
+            </div>
+            <div class="prog-head"><span>Profile Completeness</span><span style="color:var(--red);">80%</span></div>
+            <div class="prog-track"><div class="prog-fill"></div></div>
+            <button class="btn btn-gold" style="width:100%;" onclick="navigateTo('profile')">Upload Jathakam (+20%)</button>
+          </div>
+
+          <div class="panel">
+            <h3 style="font-size:17px; margin-bottom:10px;">Your Activity</h3>
+            <div class="kv-row"><span>Interests Received</span><b id="homeReceivedCount">4</b></div>
+            <div class="kv-row"><span>Profile Views (7d)</span><b>35</b></div>
+            <div class="kv-row"><span>Shortlisted</span><b>5</b></div>
+            <div class="kv-row"><span>Unread Chats</span><b>2</b></div>
+          </div>
+
+          <div class="vip-box">
+            <h3>ManaKutumbam VIP</h3>
+            <p>Dedicated relationship manager, discreet unlisted profiles, and parent call coordination.</p>
+            <button class="btn btn-gold" style="width:100%;" onclick="navigateTo('plans')">Explore VIP Plans</button>
+          </div>
+        </aside>
+
+        <!-- Main Feed -->
+        <div>
+          <div class="panel">
+            <div class="panel-head"><h2>Active Now &middot; NRI Spotlight</h2><span style="font-size:12px; color:var(--muted); font-weight:600;">Online in last 15m</span></div>
+            <div class="spotlight-strip">
+              <div class="spot-item" onclick="openQuickModal('Sravani M, 27', 'Telugu · Senior Software Engineer · Dallas, USA', 'Parents in Hyderabad · Rohini Nakshatra')"><div class="spot-ring"><img src="assets/sravani.jpg" alt="Sravani" /><span class="spot-online"></span></div><span>Sravani, 27</span></div>
+              <div class="spot-item" onclick="openQuickModal('Divya Raman, 26', 'Tamil · Cosmetic Dentist · London, UK', 'Parents in Chennai · Swati Nakshatra')"><div class="spot-ring"><img src="assets/divya.jpg" alt="Divya" /><span class="spot-online"></span></div><span>Divya, 26</span></div>
+              <div class="spot-item" onclick="openQuickModal('Harika Varma, 26', 'Telugu · Clinical Pharmacist · Boston, USA', 'Parents in Hyderabad · Rohini Nakshatra')"><div class="spot-ring"><img src="assets/harika.jpg" alt="Harika" /><span class="spot-online"></span></div><span>Harika, 26</span></div>
+              <div class="spot-item" onclick="openQuickModal('Meera Nair, 25', 'Malayalam · Investment Analyst · Bengaluru', 'Parents in Kochi · Revati Nakshatra')"><div class="spot-ring"><img src="assets/meera.jpg" alt="Meera" /><span class="spot-online"></span></div><span>Meera, 25</span></div>
+            </div>
+          </div>
+
+          <div class="panel" id="dailySection">
+            <div class="panel-head">
+              <h2>Daily Curated Matches</h2>
+              <div class="chips" id="communityChips">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="Telugu">Telugu</button>
+                <button class="chip" data-filter="Tamil">Tamil</button>
+                <button class="chip" data-filter="Malayalam">Malayalam</button>
+              </div>
+            </div>
+            <div class="cards-grid">
+              <article class="profile-card" data-lang="Telugu" data-name="Sravani M, 27" data-details="Telugu · Senior Software Engineer · Dallas, USA (CST)" data-family="Parents in Hyderabad · Padma &amp; Ramesh Rao · Rohini Nakshatra">
+                <div class="card-photo">
+                  <img src="assets/sravani.jpg" alt="Sravani M" />
+                  <span class="pill-match">94% Match</span>
+                  <span class="pill-verified">Verified</span>
+                  <div class="photo-scrim"><h3>Sravani M, 27</h3><span>5'5" &middot; Telugu &middot; Dallas, USA</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>Senior Software Engineer</b> &middot; MS, UT Dallas</div>
+                  <div class="card-line">Rohini Nakshatra &middot; Never Married</div>
+                  <div class="card-managed">Managed by Parents (Hyderabad)</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Sravani's family">Send Interest</button>
+                    <button class="btn btn-line" data-done="Saved &#9733;" data-toast="Shortlisted Sravani">Shortlist</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="profile-card" data-lang="Tamil" data-name="Divya Raman, 26" data-details="Tamil · Cosmetic Dentist · London, UK (GMT)" data-family="Parents in Chennai · Dr. Raman &amp; Meenakshi · Swati Nakshatra">
+                <div class="card-photo">
+                  <img src="assets/divya.jpg" alt="Divya Raman" />
+                  <span class="pill-match">91% Match</span>
+                  <span class="pill-verified">Verified</span>
+                  <div class="photo-scrim"><h3>Divya Raman, 26</h3><span>5'4" &middot; Tamil &middot; London, UK</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>Cosmetic Dentist</b> &middot; King's College London</div>
+                  <div class="card-line">Swati Nakshatra &middot; Never Married</div>
+                  <div class="card-managed">Managed by Self &amp; Parents</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Divya's family">Send Interest</button>
+                    <button class="btn btn-line" data-done="Saved &#9733;" data-toast="Shortlisted Divya">Shortlist</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="profile-card" data-lang="Malayalam" data-name="Meera Nair, 25" data-details="Malayalam · Investment Analyst · Bengaluru, India (IST)" data-family="Parents in Kochi · Suresh &amp; Lakshmi Nair · Revati Nakshatra">
+                <div class="card-photo">
+                  <img src="assets/meera.jpg" alt="Meera Nair" />
+                  <span class="pill-match">89% Match</span>
+                  <span class="pill-verified">Verified</span>
+                  <div class="photo-scrim"><h3>Meera Nair, 25</h3><span>5'4" &middot; Malayalam &middot; Bengaluru</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>Investment Analyst</b> &middot; IIM Kozhikode</div>
+                  <div class="card-line">Revati Nakshatra &middot; Never Married</div>
+                  <div class="card-managed">Managed by Parents (Kochi)</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Meera's family">Send Interest</button>
+                    <button class="btn btn-line" data-done="Saved &#9733;" data-toast="Shortlisted Meera">Shortlist</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="profile-card" data-lang="Telugu" data-name="Harika Varma, 26" data-details="Telugu · Clinical Pharmacist · Boston, USA (EST)" data-family="Parents in Hyderabad · Ramesh &amp; Padma Varma · Rohini Nakshatra">
+                <div class="card-photo">
+                  <img src="assets/harika.jpg" alt="Harika Varma" />
+                  <span class="pill-match">96% Match</span>
+                  <span class="pill-verified">Verified</span>
+                  <div class="photo-scrim"><h3>Harika Varma, 26</h3><span>5'5" &middot; Telugu &middot; Boston, USA</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>Clinical Pharmacist</b> &middot; Northeastern Univ</div>
+                  <div class="card-line">Rohini Nakshatra &middot; Never Married</div>
+                  <div class="card-managed">Parents in Chat Ready</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Harika's family">Send Interest</button>
+                    <button class="btn btn-line" data-done="Saved &#9733;" data-toast="Shortlisted Harika">Shortlist</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="profile-card" data-lang="Telugu" data-name="Kavya Sharma, 26" data-details="Telugu · UX Architect · Seattle, USA (PST)" data-family="Parents in Vijayawada · Srinivas &amp; Lakshmi · Mrigashira">
+                <div class="card-photo">
+                  <img src="assets/sravani.jpg" alt="Kavya Sharma" />
+                  <span class="pill-match">95% Match</span>
+                  <span class="pill-verified">Verified</span>
+                  <div class="photo-scrim"><h3>Kavya Sharma, 26</h3><span>5'5" &middot; Telugu &middot; Seattle, USA</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>UX Architect</b> &middot; Univ of Washington</div>
+                  <div class="card-line">Mrigashira &middot; Never Married</div>
+                  <div class="card-managed">Managed by Parents</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Kavya's family">Send Interest</button>
+                    <button class="btn btn-line" data-done="Saved &#9733;" data-toast="Shortlisted Kavya">Shortlist</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="profile-card" data-lang="Tamil" data-name="Shruti Krishnan, 26" data-details="Tamil · Corporate Counsel · Chicago, USA (CST)" data-family="Parents in Chennai · Krishnan &amp; Revathi · Chitra Nakshatra">
+                <div class="card-photo">
+                  <img src="assets/divya.jpg" alt="Shruti Krishnan" />
+                  <span class="pill-match">91% Match</span>
+                  <span class="pill-verified">Verified</span>
+                  <div class="photo-scrim"><h3>Shruti Krishnan, 26</h3><span>5'5" &middot; Tamil &middot; Chicago, USA</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>Corporate Counsel</b> &middot; Northwestern Law</div>
+                  <div class="card-line">Chitra Nakshatra &middot; Never Married</div>
+                  <div class="card-managed">VIP Screened Profile</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Shruti's family">Send Interest</button>
+                    <button class="btn btn-line" data-done="Saved &#9733;" data-toast="Shortlisted Shruti">Shortlist</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Interests Waiting for Your Reply</h2>
+              <button class="panel-link" onclick="navigateTo('connections')">Manage All Requests &rarr;</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 14px; background:var(--ivory); border:1px solid var(--line); border-radius:10px; margin-bottom:10px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <img src="assets/harika.jpg" alt="Harika" style="width:46px; height:46px; border-radius:50%; object-fit:cover; object-position:top; border:1.5px solid var(--gold);" />
+                <div><b>Harika Varma, 26</b> <span class="tag-gold">Parents in Chat</span><div style="font-size:12.5px; color:var(--ink-2);">Telugu &middot; Clinical Pharmacist &middot; Boston, USA</div></div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-red" data-done="Connected &#10003;" data-toast="Accepted! Opening family chat.">Accept &amp; Chat</button>
+                <button class="btn btn-line" data-done="Declined" data-toast="Declined respectfully.">Decline</button>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 14px; background:var(--ivory); border:1px solid var(--line); border-radius:10px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <img src="assets/divya.jpg" alt="Nivetha" style="width:46px; height:46px; border-radius:50%; object-fit:cover; object-position:top; border:1.5px solid var(--gold);" />
+                <div><b>Nivetha Kumar, 25</b> <span class="tag-gold">VIP Screened</span><div style="font-size:12.5px; color:var(--ink-2);">Tamil &middot; Senior Product Analyst &middot; Chennai, India</div></div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-red" data-done="Connected &#10003;" data-toast="Accepted! Opening family chat.">Accept &amp; Chat</button>
+                <button class="btn btn-line" data-done="Declined" data-toast="Declined respectfully.">Decline</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Newly Joined &middot; Privacy Protected</h2>
+              <button class="panel-link" onclick="navigateTo('connections')">View Pending Requests &rarr;</button>
+            </div>
+            <div class="cards-grid">
+              <article class="profile-card" data-lang="Telugu" data-name="Harika Varma, 26" data-details="Telugu · Clinical Pharmacist · Boston, USA" data-family="Parents in Hyderabad · Ramesh &amp; Padma Varma">
+                <div class="card-photo blurred">
+                  <img src="assets/harika.jpg" alt="Harika Varma" />
+                  <div class="lock-center"><span>Photo visible after you connect</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>Harika Varma, 26</b> &middot; Boston, USA</div>
+                  <div class="card-line">Telugu &middot; Clinical Pharmacist</div>
+                  <div class="card-managed">Joined 2 days ago</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Harika's family">Send Interest</button>
+                  </div>
+                </div>
+              </article>
+              <article class="profile-card" data-lang="Tamil" data-name="Lakshmi Iyer, 26" data-details="Tamil · Principal Architect · Singapore" data-family="Parents in Madurai · Sundaram &amp; Radha Iyer">
+                <div class="card-photo blurred">
+                  <img src="assets/divya.jpg" alt="Lakshmi Iyer" />
+                  <div class="lock-center"><span>Photo visible after you connect</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>Lakshmi Iyer, 26</b> &middot; Singapore</div>
+                  <div class="card-line">Tamil &middot; Principal Architect</div>
+                  <div class="card-managed">Joined 3 days ago</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Lakshmi's family">Send Interest</button>
+                  </div>
+                </div>
+              </article>
+              <article class="profile-card" data-lang="Malayalam" data-name="Anjali Menon, 28" data-details="Malayalam · Pediatrician · Dubai, UAE" data-family="Parents in Thrissur · Menon &amp; Devika">
+                <div class="card-photo blurred">
+                  <img src="assets/meera.jpg" alt="Anjali Menon" />
+                  <div class="lock-center"><span>Photo visible after you connect</span></div>
+                </div>
+                <div class="card-body">
+                  <div class="card-line"><b>Anjali Menon, 28</b> &middot; Dubai, UAE</div>
+                  <div class="card-line">Malayalam &middot; Pediatrician</div>
+                  <div class="card-managed">Joined this week</div>
+                  <div class="card-btns">
+                    <button class="btn btn-red" data-done="Interest Sent &#10003;" data-toast="Interest sent to Anjali's family">Send Interest</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Browse by Community &amp; NRI Hubs</h2></div>
+            <div class="chips">
+              <button class="chip" onclick="filterCards('Telugu')">Telugu Families</button>
+              <button class="chip" onclick="filterCards('Tamil')">Tamil Families</button>
+              <button class="chip" onclick="filterCards('Malayalam')">Malayalam Families</button>
+              <button class="chip" onclick="filterCards('all')">Kannada Families</button>
+              <button class="chip" onclick="filterCards('all')">USA &middot; Dallas / Bay Area</button>
+              <button class="chip" onclick="filterCards('all')">UK &middot; London</button>
+              <button class="chip" onclick="filterCards('all')">Singapore &amp; Dubai</button>
+              <button class="chip" onclick="filterCards('all')">Doctors &amp; Surgeons</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Why NRI &amp; VIP Families Trust ManaKutumbam</h2></div>
+            <div class="trust-grid">
+              <div class="trust-item"><b>Parent-Moderated Chat</b><span>Invite parents into dedicated family rooms before sharing personal phone numbers.</span></div>
+              <div class="trust-item"><b>36-Guna Jathakam Match</b><span>Automated Nakshatra, Raasi &amp; Dosham compatibility alongside lifestyle filters.</span></div>
+              <div class="trust-item"><b>100% Family Screened</b><span>Every NRI and India profile undergoes identity and family reference verification.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="stories-crimson">
+      <div style="max-width:1380px; margin:0 auto;">
+        <h2>Families United Through ManaKutumbam</h2>
+        <div class="stories-grid">
+          <div class="story-box"><p>"Our parents spoke first in the family chat room. We felt comfortable immediately and met in Hyderabad two months later."</p><b>Kavya &amp; Arjun &middot; Hyderabad &harr; Dallas</b></div>
+          <div class="story-box"><p>"Coordinating video calls between London and Chennai was effortless, and horoscope verification saved us weeks."</p><b>Deepa &amp; Karthik &middot; London &harr; Chennai</b></div>
+          <div class="story-box"><p>"Family-verified profiles gave my parents complete peace of mind while exploring matches across Singapore and Bengaluru."</p><b>Anu &amp; Vishnu &middot; Bengaluru &harr; Singapore</b></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 2. CONNECTION REQUESTS ==================== -->
+  <div class="app-view" id="view-connections">
+    <div class="subhead-bar">
+      <div class="subhead-inner">
+        <div>
+          <h1 style="font-size:28px;">Connection Requests</h1>
+          <p style="font-size:13.5px; color:var(--muted);">Review incoming family proposals and move accepted matches into private chat.</p>
+        </div>
+        <div class="tabs" id="tabGroup">
+          <button class="tab-btn active" data-tab="received">Received <span class="cnt" id="tabReceivedCount">4</span></button>
+          <button class="tab-btn" data-tab="sent">Sent <span class="cnt">3</span></button>
+          <button class="tab-btn" data-tab="accepted">Accepted <span class="cnt" id="tabAcceptedCount">3</span></button>
+          <button class="tab-btn" data-tab="shortlisted">Shortlisted <span class="cnt">2</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:12px;">
+        <div class="chips" id="connFilterChips">
+          <button class="chip active" data-tag="all">All Requests</button>
+          <button class="chip" data-tag="parents">Parents in Chat</button>
+          <button class="chip" data-tag="nri">NRI Profiles</button>
+          <button class="chip" data-tag="vip">VIP Screened</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="compareStatus" style="font-size:13px; color:var(--muted); font-weight:600;">Select 2 profiles to compare</span>
+          <button class="btn btn-line" id="compareBtn" style="display:none;">Compare (2)</button>
+        </div>
+      </div>
+
+      <div class="workspace right-aside">
+        <div id="requestsList"></div>
+        <aside>
+          <div class="panel">
+            <h3 style="font-size:18px; margin-bottom:10px;">Upcoming Parent Calls</h3>
+            <div style="background:var(--ivory); padding:12px; border-radius:10px; border:1px solid var(--line); margin-bottom:10px;">
+              <div style="font-size:11px; font-weight:700; color:var(--red);">SAT &middot; 10:30 AM CST</div>
+              <b style="font-size:14px;">Varma Family Video Intro</b>
+              <div style="font-size:12px; color:var(--muted);">Dallas &harr; Boston</div>
+            </div>
+            <div style="background:var(--ivory); padding:12px; border-radius:10px; border:1px solid var(--line);">
+              <div style="font-size:11px; font-weight:700; color:var(--red);">SUN &middot; 9:00 AM GMT</div>
+              <b style="font-size:14px;">Raman Horoscope Review</b>
+              <div style="font-size:12px; color:var(--muted);">London &harr; Chennai</div>
+            </div>
+          </div>
+          <div class="vip-box">
+            <h3>VIP Call Coordinator</h3>
+            <p>Let our manager coordinate parent calls across US, UK &amp; India timezones.</p>
+            <button class="btn btn-gold" style="width:100%;" data-toast="Concierge request sent!">Request Concierge</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. CHAT ==================== -->
+  <div class="app-view" id="view-chat">
+    <div class="chat-wrap">
+      <div class="chat-board">
+        <aside class="chat-list">
+          <div class="chat-list-top">
+            <input class="chat-search" id="chatSearch" type="text" placeholder="Search families or cities..." />
+            <div style="display:flex; gap:6px;" id="chatFilterRow">
+              <button class="chip active" style="flex:1; padding:5px 8px; font-size:12px;" data-ctype="all">All</button>
+              <button class="chip" style="flex:1; padding:5px 8px; font-size:12px;" data-ctype="family">Family</button>
+              <button class="chip" style="flex:1; padding:5px 8px; font-size:12px;" data-ctype="direct">1-on-1</button>
+            </div>
+          </div>
+          <div id="chatThreads" style="overflow-y:auto; flex:1;"></div>
+        </aside>
+
+        <section class="chat-center">
+          <div class="chat-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img id="activeChatImg" src="assets/harika.jpg" alt="" style="width:42px; height:42px; border-radius:50%; object-fit:cover; object-position:top; border:1.5px solid var(--gold);" />
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <b id="activeChatName" style="font-size:16px; color:var(--ink);">Varma Family Room</b>
+                  <span class="tag-gold" id="activeChatBadge">Parents in Chat</span>
+                </div>
+                <div id="activeChatSub" style="font-size:12px; color:var(--muted);">Harika Varma &middot; Boston, USA (EST)</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-line" style="padding:7px 12px; font-size:12.5px;" data-toast="Jathakam PDF shared securely">Share Jathakam</button>
+              <button class="btn btn-gold" style="padding:7px 12px; font-size:12.5px;" data-toast="Video room link created">Schedule Call</button>
+            </div>
+          </div>
+          <div class="chat-stream" id="chatMessages"></div>
+          <div class="ice-bar" id="icebreakers">
+            <button class="ice-btn">Namaskaram! Would our parents like to connect this weekend?</button>
+            <button class="ice-btn">Happy to share our Jathakam details</button>
+            <button class="ice-btn">What time works best across CST / IST?</button>
+          </div>
+          <form class="composer" id="chatForm">
+            <input id="chatInput" type="text" placeholder="Write a respectful message..." autocomplete="off" />
+            <button type="submit" class="btn btn-red">Send</button>
+          </form>
+        </section>
+
+        <aside class="chat-ctx" id="chatContext"></aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. PROFILE ==================== -->
+  <div class="app-view" id="view-profile">
+    <div class="container">
+      <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+          <img src="assets/jagadeesh.jpg" alt="Jagadeesh Varma" style="width:88px; height:88px; border-radius:50%; object-fit:cover; object-position:top; border:2.5px solid var(--gold);" />
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h1 style="font-size:26px;">Jagadeesh Varma, 28</h1>
+              <span class="tag-gold">Family Verified</span>
+              <span style="font-size:12px; color:var(--muted); font-weight:700;">MK104582</span>
+            </div>
+            <p style="font-size:14px; font-weight:600;">Telugu &middot; Senior Cloud Architect &middot; MS Computer Science (UT Dallas)</p>
+            <p style="font-size:13px; color:var(--red); font-weight:700;">Dallas, Texas, USA (CST) &middot; Native: Hyderabad &amp; Guntur</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-line" data-toast="Generating printable Biodata PDF...">Download Biodata</button>
+          <button class="btn btn-red" data-toast="Profile editor opened">Edit Profile</button>
+        </div>
+      </div>
+
+      <div class="workspace right-aside">
+        <div>
+          <div class="panel">
+            <div class="panel-head"><h2>Personal &amp; NRI Career</h2></div>
+            <p style="margin-bottom:14px;">Raised between Hyderabad and Vijayawada with strong family values, now working as a Senior Cloud Architect in Dallas. Enjoy Carnatic music, weekend badminton, and visiting family back home twice a year.</p>
+            <div class="info-grid">
+              <div class="info-box"><span>Education</span><b>MS Computer Science, UT Dallas</b></div>
+              <div class="info-box"><span>Visa Status</span><b>H-1B (I-140 Approved)</b></div>
+              <div class="info-box"><span>Height &amp; Diet</span><b>5'10" &middot; Vegetarian</b></div>
+              <div class="info-box"><span>Languages</span><b>Telugu, English, Hindi</b></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Family &amp; Cultural Roots</h2></div>
+            <div class="info-grid">
+              <div class="info-box"><span>Father</span><b>Venkateswara Rao Varma (Retd. Chief Engineer)</b></div>
+              <div class="info-box"><span>Mother</span><b>Lakshmi Varma (Carnatic Vocalist)</b></div>
+              <div class="info-box"><span>Siblings</span><b>1 Younger Sister (Married, Seattle)</b></div>
+              <div class="info-box"><span>Family Base</span><b>Jubilee Hills, Hyderabad</b></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Jathakam (Horoscope)</h2><button class="btn btn-gold" data-toast="Jathakam PDF uploaded! Profile 100% complete.">Upload Jathakam</button></div>
+            <div class="info-grid">
+              <div class="info-box"><span>Nakshatra</span><b>Rohini (Pada 2)</b></div>
+              <div class="info-box"><span>Raasi</span><b>Vrishabha (Taurus)</b></div>
+              <div class="info-box"><span>Gothram</span><b>Bharadwaja</b></div>
+              <div class="info-box"><span>Dosham</span><b>No Dosham</b></div>
+            </div>
+          </div>
+        </div>
+        <aside>
+          <div class="panel">
+            <h3 style="font-size:18px; margin-bottom:10px;">Privacy Controls</h3>
+            <div class="toggle-row"><span>Blur photos until accepted</span><button class="switch on" onclick="this.classList.toggle('on')" data-toast="Privacy updated"></button></div>
+            <div class="toggle-row"><span>Allow Parents in Chat</span><button class="switch on" onclick="this.classList.toggle('on')" data-toast="Preference saved"></button></div>
+            <div class="toggle-row"><span>Hide phone until consent</span><button class="switch on" onclick="this.classList.toggle('on')" data-toast="Phone privacy updated"></button></div>
+          </div>
+          <div class="vip-box">
+            <h3>Get Priority NRI Reach</h3>
+            <p>Upgrade to NRI Gold or VIP Concierge for verified contact unlocks.</p>
+            <button class="btn btn-gold" style="width:100%;" onclick="navigateTo('plans')">View VIP Plans</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. VIP PLANS ==================== -->
+  <div class="app-view" id="view-plans">
+    <div class="subhead-bar">
+      <div class="subhead-inner">
+        <div>
+          <h1 style="font-size:28px;">VIP &amp; NRI Membership Plans</h1>
+          <p style="font-size:13.5px; color:var(--muted);">Transparent one-time plans with parent-moderated chat and dedicated matchmakers.</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <div class="tabs" id="durationTabs">
+            <button class="tab-btn active" data-dur="3m">3 Months</button>
+            <button class="tab-btn" data-dur="6m">6 Months</button>
+            <button class="tab-btn" data-dur="12m">12 Months</button>
+          </div>
+          <div class="chips" id="currencyTabs">
+            <button class="chip active" data-curr="USD">USD ($)</button>
+            <button class="chip" data-curr="INR">INR (&#8377;)</button>
+            <button class="chip" data-curr="GBP">GBP (&pound;)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="pricing-grid">
+        <article class="plan">
+          <span class="tag-gold" style="align-self:flex-start;">Essential</span>
+          <h3 style="font-size:22px; margin-top:10px;">Family Free</h3>
+          <div class="price" id="priceFree">$0</div>
+          <div style="font-size:12.5px; color:var(--muted);">Verified registration</div>
+          <ul>
+            <li>&#10003; Family-verified profile &amp; photo blur</li>
+            <li>&#10003; Daily curated NRI &amp; India matches</li>
+            <li>&#10003; Send up to 5 interests / month</li>
+            <li>&#10003; Basic Nakshatra preview</li>
+          </ul>
+          <button class="btn btn-line" data-toast="Currently on Family Free">Current Plan</button>
+        </article>
+        <article class="plan featured">
+          <span class="tag-gold" style="align-self:flex-start;">Most Popular &middot; NRI Choice</span>
+          <h3 style="font-size:22px; margin-top:10px;">NRI Gold</h3>
+          <div class="price" id="priceGold">$149</div>
+          <div id="periodGold" style="font-size:12.5px; color:var(--muted);">for 3 months &middot; No auto-renewal</div>
+          <ul>
+            <li>&#10003; Unlimited 1-on-1 &amp; Parents-in-Chat rooms</li>
+            <li>&#10003; View verified phone &amp; email on connect</li>
+            <li>&#10003; Full 36-Guna Jathakam PDF</li>
+            <li>&#10003; Priority US, UK &amp; India placement</li>
+          </ul>
+          <button class="btn btn-red" data-toast="NRI Gold selected! Proceeding to checkout.">Choose NRI Gold</button>
+        </article>
+        <article class="plan vip">
+          <span class="tag-gold" style="align-self:flex-start; background:rgba(255,255,255,0.14); color:var(--white);">White-Glove Concierge</span>
+          <h3 style="font-size:22px; margin-top:10px;">ManaKutumbam VIP</h3>
+          <div class="price" id="priceVip">$499</div>
+          <div id="periodVip" style="font-size:12.5px; color:rgba(255,248,239,0.85);">for 3 months &middot; Dedicated Manager</div>
+          <ul>
+            <li>&#10003; Everything in NRI Gold</li>
+            <li>&#10003; Personal South Indian matchmaker</li>
+            <li>&#10003; Discreet unlisted VIP profiles</li>
+            <li>&#10003; Moderated parent-to-parent call setup</li>
+          </ul>
+          <button class="btn btn-gold" data-toast="VIP Advisor will contact your family shortly.">Request VIP Advisor</button>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div><b class="serif" style="color:#F2CB72; font-size:18px;">ManaKutumbam</b> &middot; Verified by Families. United by Trust.</div>
+      <div>About &nbsp;&middot;&nbsp; Family Verification &nbsp;&middot;&nbsp; Safety &nbsp;&middot;&nbsp; Privacy &nbsp;&middot;&nbsp; Terms</div>
+    </div>
+  </footer>
+
+  <!-- Modals & Toast -->
+  <div class="modal-bg" id="profileModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:10px;">
+        <div><h3 id="modalName" style="font-size:22px;"></h3><p id="modalDetails" style="font-size:13.5px; color:var(--red); font-weight:600;"></p></div>
+        <button class="btn btn-line" id="modalClose" style="padding:4px 10px;">&#10005;</button>
+      </div>
+      <p id="modalFamily" style="font-size:13.5px; margin-bottom:16px;"></p>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-red" style="flex:1;" id="modalInterestBtn">Send Family Interest</button>
+        <button class="btn btn-line" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="compareModal">
+    <div class="modal-box" style="max-width:640px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-size:21px;">Side-by-Side Comparison</h3>
+        <button class="btn btn-line" id="closeCompare" style="padding:4px 10px;">&#10005;</button>
+      </div>
+      <div id="compareGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function navigateTo(viewId) {
+      document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+      const t = document.getElementById('view-' + viewId);
+      if (t) t.classList.add('active');
+      document.querySelectorAll('#mainNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+      window.location.hash = viewId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.getElementById('mainNav').addEventListener('click', e => {
+      const b = e.target.closest('[data-view]'); if (b) navigateTo(b.dataset.view);
+    });
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#', '');
+      if (h && document.getElementById('view-' + h)) navigateTo(h);
+    });
+
+    const toastEl = document.getElementById('toast'); let toastT;
+    function showToast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2500); }
+
+    function openQuickModal(n, d, f) {
+      document.getElementById('modalName').textContent = n;
+      document.getElementById('modalDetails').textContent = d;
+      document.getElementById('modalFamily').textContent = f;
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function filterCards(lang) {
+      document.querySelectorAll('.profile-card').forEach(c => { c.style.display = (lang === 'all' || c.dataset.lang === lang) ? 'flex' : 'none'; });
+    }
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const l = document.getElementById('langFilter').value; filterCards(l);
+      document.getElementById('dailySection').scrollIntoView({ behavior: 'smooth' });
+      showToast(l === 'all' ? 'Showing all matches' : 'Filtered: ' + l);
+    });
+
+    const DATA = {
+      received: [
+        { id: 'r1', img: 'assets/harika.jpg', name: 'Harika Varma, 26', match: 96, tag: 'parents', tagLabel: 'Parents in Chat', meta: 'Telugu · Clinical Pharmacist · 5\'5"', loc: 'Boston, USA · EST', note: 'Both our families are settled between Hyderabad and Boston. We would be glad to connect our parents this weekend.', nakshatra: 'Rohini · Vrishabha', status: '2h ago' },
+        { id: 'r2', img: 'assets/divya.jpg', name: 'Nivetha Kumar, 25', match: 92, tag: 'vip', tagLabel: 'VIP Screened', meta: 'Tamil · Senior Product Analyst · 5\'4"', loc: 'Chennai, India · IST', note: 'Our parents liked your profile and horoscope alignment. Looking forward to a respectful introduction.', nakshatra: 'Swati · Tula', status: 'Yesterday' },
+        { id: 'r3', img: 'assets/sravani.jpg', name: 'Keerthana Reddy, 27', match: 90, tag: 'nri', tagLabel: 'NRI Profile', meta: 'Telugu · Pediatric Resident · 5\'6"', loc: 'Bay Area, USA · PST', note: 'Hello Jagadeesh & family — we appreciated your educational background and family values.', nakshatra: 'Hasta · Kanya', status: '2d ago' },
+        { id: 'r4', img: 'assets/meera.jpg', name: 'Divya Subramanian, 26', match: 88, tag: 'nri', tagLabel: 'NRI Profile', meta: 'Tamil · Management Consultant · 5\'5"', loc: 'London, UK · GMT', note: 'Parents are based in Bengaluru & London. Happy to exchange Jathakam details.', nakshatra: 'Revati · Meena', status: '3d ago' }
+      ],
+      sent: [
+        { id: 's1', img: 'assets/sravani.jpg', name: 'Sravani M, 27', match: 94, tag: 'nri', tagLabel: 'NRI Profile', meta: 'Telugu · Senior Software Engineer · 5\'5"', loc: 'Dallas, USA · CST', note: 'Your note: "Namaskaram! Our families would love to connect."', nakshatra: 'Mrigashira', status: 'Viewed' },
+        { id: 's2', img: 'assets/divya.jpg', name: 'Lakshmi Iyer, 26', match: 91, tag: 'vip', tagLabel: 'VIP Screened', meta: 'Tamil · Principal Architect · 5\'4"', loc: 'Singapore · SGT', note: 'Your note: "Happy to share our horoscope details."', nakshatra: 'Ashwini', status: 'Awaiting' },
+        { id: 's3', img: 'assets/meera.jpg', name: 'Anjali Menon, 28', match: 89, tag: 'nri', tagLabel: 'NRI Profile', meta: 'Malayalam · Pediatrician · 5\'6"', loc: 'Dubai, UAE · GST', note: 'Your note: "Looking forward to connecting our families."', nakshatra: 'Pushya', status: 'Awaiting' }
+      ],
+      accepted: [
+        { id: 'a1', img: 'assets/sravani.jpg', name: 'Kavya Sharma, 26', match: 95, tag: 'parents', tagLabel: 'Parents in Chat', meta: 'Telugu · UX Architect · 5\'5"', loc: 'Seattle, USA · PST', note: 'Both mothers are active in the Family Chat room.', nakshatra: 'Rohini', status: 'Connected' },
+        { id: 'a2', img: 'assets/meera.jpg', name: 'Meera Nair, 25', match: 90, tag: 'vip', tagLabel: 'VIP Screened', meta: 'Malayalam · Investment Analyst · 5\'4"', loc: 'Bengaluru, India', note: 'Horoscope matched 29/36 gunas.', nakshatra: 'Revati', status: 'Connected' },
+        { id: 'a3', img: 'assets/harika.jpg', name: 'Aishwarya Rao, 27', match: 89, tag: 'nri', tagLabel: 'NRI Profile', meta: 'Kannada · Biotech Lead · 5\'6"', loc: 'New York, USA · EST', note: 'Ready for weekend family introduction.', nakshatra: 'Uttara', status: 'Connected' }
+      ],
+      shortlisted: [
+        { id: 'sh1', img: 'assets/sravani.jpg', name: 'Sahithi Rao, 25', match: 93, tag: 'nri', tagLabel: 'NRI Profile', meta: 'Telugu · Lead Data Scientist', loc: 'Toronto, Canada', note: 'Shortlisted on Dec 20.', nakshatra: 'Hasta', status: 'Shortlisted' },
+        { id: 'sh2', img: 'assets/divya.jpg', name: 'Shruti Krishnan, 26', match: 91, tag: 'vip', tagLabel: 'VIP Screened', meta: 'Tamil · Corporate Counsel', loc: 'Chicago, USA', note: 'Shortlisted on Dec 19.', nakshatra: 'Chitra', status: 'Shortlisted' }
+      ]
+    };
+
+    let activeTab = 'received', activeTag = 'all', selectedCompare = [];
+    function updateCounters() {
+      document.getElementById('tabReceivedCount').textContent = DATA.received.length;
+      document.getElementById('navConnCount').textContent = DATA.received.length;
+      document.getElementById('homeReceivedCount').textContent = DATA.received.length;
+      document.getElementById('tabAcceptedCount').textContent = DATA.accepted.length;
+    }
+
+    function renderConnections() {
+      const items = DATA[activeTab].filter(i => activeTag === 'all' || i.tag === activeTag);
+      const list = document.getElementById('requestsList');
+      list.innerHTML = items.length ? items.map(item => {
+        const acts = activeTab === 'received'
+          ? `<button class="btn btn-red" onclick="acceptRequest('${item.id}')">Accept &amp; Chat</button><button class="btn btn-line" onclick="declineRequest('${item.id}')">Decline</button>`
+          : activeTab === 'accepted'
+          ? `<button class="btn btn-red" onclick="navigateTo('chat')">Open Chat</button><button class="btn btn-line" onclick="showToast('Call scheduler opened')">Schedule Call</button>`
+          : `<button class="btn btn-gold" onclick="showToast('Reminder sent')">Send Reminder</button>`;
+        return `
+          <article class="req-card">
+            <div class="req-photo"><img src="${item.img}" alt="${item.name}" /><span class="pill-match">${item.match}%</span></div>
+            <div style="display:flex; flex-direction:column;">
+              <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><h3 style="font-size:20px;">${item.name}</h3><span class="tag-gold">${item.tagLabel}</span><span style="font-size:12px; color:var(--muted);">${item.status}</span></div>
+                <label style="font-size:12px; font-weight:700; color:var(--muted); cursor:pointer;"><input type="checkbox" ${selectedCompare.includes(item.id) ? 'checked' : ''} onchange="toggleCompare('${item.id}', this.checked)" /> Compare</label>
+              </div>
+              <div style="font-size:13.5px; font-weight:600; margin-top:3px;">${item.meta} &middot; ${item.nakshatra}</div>
+              <div style="font-size:12.5px; font-weight:700; color:var(--red);">${item.loc}</div>
+              <div class="note-box">${item.note}</div>
+              <div style="margin-top:auto; display:flex; gap:8px;">${acts}</div>
+            </div>
+          </article>`;
+      }).join('') : `<div class="panel" style="text-align:center; padding:40px;"><h3>No requests in this filter</h3></div>`;
+    }
+
+    window.acceptRequest = id => {
+      const i = DATA.received.findIndex(x => x.id === id);
+      if (i > -1) { const [m] = DATA.received.splice(i, 1); m.status = 'Connected'; DATA.accepted.unshift(m); updateCounters(); renderConnections(); showToast(`Connected with ${m.name}!`); }
+    };
+    window.declineRequest = id => {
+      const i = DATA.received.findIndex(x => x.id === id);
+      if (i > -1) { DATA.received.splice(i, 1); updateCounters(); renderConnections(); showToast('Request declined'); }
+    };
+    window.toggleCompare = (id, checked) => {
+      if (checked) { if (selectedCompare.length >= 2) { showToast('Compare up to 2 profiles'); renderConnections(); return; } selectedCompare.push(id); }
+      else selectedCompare = selectedCompare.filter(x => x !== id);
+      document.getElementById('compareBtn').style.display = selectedCompare.length === 2 ? 'inline-flex' : 'none';
+      document.getElementById('compareStatus').textContent = selectedCompare.length === 2 ? 'Ready to compare 2' : `Select ${2 - selectedCompare.length} more profile(s) to compare`;
+    };
+    document.getElementById('compareBtn').addEventListener('click', () => {
+      const all = [...DATA.received, ...DATA.sent, ...DATA.accepted, ...DATA.shortlisted];
+      const chosen = selectedCompare.map(id => all.find(x => x.id === id)).filter(Boolean);
+      document.getElementById('compareGrid').innerHTML = chosen.map(p => `<div class="info-box"><h4 style="font-size:17px; color:var(--red); margin-bottom:6px;">${p.name}</h4><p style="font-size:13px;"><b>Match:</b> ${p.match}%<br><b>Details:</b> ${p.meta}<br><b>City:</b> ${p.loc}<br><b>Nakshatra:</b> ${p.nakshatra}</p></div>`).join('');
+      document.getElementById('compareModal').classList.add('open');
+    });
+    document.getElementById('closeCompare').addEventListener('click', () => document.getElementById('compareModal').classList.remove('open'));
+
+    document.getElementById('tabGroup').addEventListener('click', e => {
+      const b = e.target.closest('.tab-btn'); if (!b) return;
+      document.querySelectorAll('#tabGroup .tab-btn').forEach(x => x.classList.remove('active')); b.classList.add('active');
+      activeTab = b.dataset.tab; renderConnections();
+    });
+    document.getElementById('connFilterChips').addEventListener('click', e => {
+      const c = e.target.closest('.chip'); if (!c) return;
+      document.querySelectorAll('#connFilterChips .chip').forEach(x => x.classList.remove('active')); c.classList.add('active');
+      activeTag = c.dataset.tag; renderConnections();
+    });
+
+    const CHATS = [
+      { id: 'c1', img: 'assets/harika.jpg', name: 'Varma Family Room', type: 'family', badge: 'Parents in Chat', sub: 'Harika Varma · Boston, USA (EST)', match: '96%', nakshatra: 'Rohini · Vrishabha', parents: 'Ramesh & Padma Varma', time: '10:42 AM', preview: 'Ramesh: Saturday 10:30 AM CST works.', messages: [
+        { dir: 'in', sender: 'Ramesh Varma (Father)', text: 'Namaskaram Jagadeesh & family. We reviewed the horoscope alignment and are glad to connect.' },
+        { dir: 'out', sender: 'Jagadeesh (You)', text: 'Namaskaram Uncle! Our parents would love to do a brief video intro this weekend.' },
+        { dir: 'in', sender: 'Harika Varma', text: 'Hi Jagadeesh! Looking forward to speaking with you and your family.' }
+      ]},
+      { id: 'c2', img: 'assets/sravani.jpg', name: 'Sravani M', type: 'direct', badge: '1-on-1 Match', sub: 'Sr. Software Engineer · Dallas, USA', match: '94%', nakshatra: 'Rohini', parents: 'Padma & Ramesh Rao', time: 'Yesterday', preview: 'That sounds great! Let\'s catch up.', messages: [
+        { dir: 'in', sender: 'Sravani M', text: 'Hi Jagadeesh, thanks for connecting! How is your week going in Dallas?' }
+      ]},
+      { id: 'c3', img: 'assets/divya.jpg', name: 'Raman Family Room', type: 'family', badge: 'VIP Moderated', sub: 'Divya Raman · London, UK (GMT)', match: '91%', nakshatra: 'Swati · Tula', parents: 'Dr. Raman & Meenakshi', time: 'Dec 21', preview: 'VIP Manager: Jathakam report uploaded.', messages: [
+        { dir: 'in', sender: 'VIP Concierge', text: 'Horoscope compatibility report (31/36 gunas) is ready for both families.' }
+      ]}
+    ];
+    let activeChatId = 'c1', chatFilter = 'all';
+    function renderChatList() {
+      const q = (document.getElementById('chatSearch').value || '').toLowerCase();
+      document.getElementById('chatThreads').innerHTML = CHATS.filter(c => (chatFilter === 'all' || c.type === chatFilter) && c.name.toLowerCase().includes(q)).map(c => `
+        <div class="thread ${c.id === activeChatId ? 'active' : ''}" onclick="selectChat('${c.id}')">
+          <img src="${c.img}" alt="${c.name}" />
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; justify-content:space-between;"><b style="font-size:14px; color:var(--ink);">${c.name}</b><span style="font-size:11px; color:var(--muted);">${c.time}</span></div>
+            <div style="font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.preview}</div>
+          </div>
+        </div>`).join('');
+    }
+    function renderActiveChat() {
+      const c = CHATS.find(x => x.id === activeChatId); if (!c) return;
+      document.getElementById('activeChatImg').src = c.img;
+      document.getElementById('activeChatName').textContent = c.name;
+      document.getElementById('activeChatBadge').textContent = c.badge;
+      document.getElementById('activeChatSub').textContent = c.sub;
+      document.getElementById('chatMessages').innerHTML = c.messages.map(m => `<div class="msg ${m.dir}"><span class="msg-who">${m.sender}</span><div class="bubble">${m.text}</div></div>`).join('');
+      document.getElementById('chatContext').innerHTML = `
+        <div class="panel" style="text-align:center; margin-bottom:0;">
+          <img src="${c.img}" style="width:68px; height:68px; border-radius:50%; object-fit:cover; object-position:top; border:2px solid var(--gold); margin-bottom:8px;" />
+          <h4 style="font-size:17px;">${c.name}</h4>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">${c.sub}</p>
+          <button class="btn btn-line" style="width:100%;" onclick="navigateTo('profile')">View Full Profile</button>
+        </div>
+        <div class="panel" style="margin-bottom:0;">
+          <div class="kv-row"><span>Match</span><b>${c.match}</b></div>
+          <div class="kv-row"><span>Nakshatra</span><b>${c.nakshatra}</b></div>
+          <div class="kv-row"><span>Parents</span><b>${c.parents}</b></div>
+        </div>`;
+    }
+    window.selectChat = id => { activeChatId = id; renderChatList(); renderActiveChat(); };
+    document.getElementById('chatSearch').addEventListener('input', renderChatList);
+    document.getElementById('chatFilterRow').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#chatFilterRow button').forEach(x => x.classList.remove('active')); b.classList.add('active');
+      chatFilter = b.dataset.ctype; renderChatList();
+    });
+    document.getElementById('icebreakers').addEventListener('click', e => {
+      const b = e.target.closest('.ice-btn'); if (b) { document.getElementById('chatInput').value = b.textContent; document.getElementById('chatInput').focus(); }
+    });
+    document.getElementById('chatForm').addEventListener('submit', e => {
+      e.preventDefault(); const inp = document.getElementById('chatInput'); const t = inp.value.trim(); if (!t) return;
+      const c = CHATS.find(x => x.id === activeChatId); c.messages.push({ dir: 'out', sender: 'Jagadeesh (You)', text: t }); c.preview = 'You: ' + t; inp.value = '';
+      renderChatList(); renderActiveChat();
+    });
+
+    const PRICES = {
+      USD: { sym: '$', gold: { '3m': 149, '6m': 249, '12m': 429 }, vip: { '3m': 499, '6m': 849, '12m': 1499 } },
+      INR: { sym: '₹', gold: { '3m': '9,999', '6m': '16,999', '12m': '28,999' }, vip: { '3m': '34,999', '6m': '59,999', '12m': '99,999' } },
+      GBP: { sym: '£', gold: { '3m': 119, '6m': 199, '12m': 339 }, vip: { '3m': 399, '6m': 679, '12m': 1199 } }
+    };
+    let curCurr = 'USD', curDur = '3m';
+    function updatePricing() {
+      const p = PRICES[curCurr];
+      document.getElementById('priceFree').textContent = p.sym + '0';
+      document.getElementById('priceGold').textContent = p.sym + p.gold[curDur];
+      document.getElementById('priceVip').textContent = p.sym + p.vip[curDur];
+    }
+    document.getElementById('durationTabs').addEventListener('click', e => {
+      const b = e.target.closest('.tab-btn'); if (!b) return;
+      document.querySelectorAll('#durationTabs .tab-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); curDur = b.dataset.dur; updatePricing();
+    });
+    document.getElementById('currencyTabs').addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      document.querySelectorAll('#currencyTabs .chip').forEach(x => x.classList.remove('active')); b.classList.add('active'); curCurr = b.dataset.curr; updatePricing();
+    });
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (b) {
+        if (b.dataset.done) { b.textContent = b.dataset.done; b.className = 'btn btn-done'; b.disabled = true; }
+        if (b.dataset.toast) showToast(b.dataset.toast);
+        if (b.closest('#communityChips')) {
+          document.querySelectorAll('#communityChips .chip').forEach(x => x.classList.remove('active')); b.classList.add('active');
+          filterCards(b.dataset.filter || 'all');
+        }
+        return;
+      }
+      const card = e.target.closest('.profile-card');
+      if (card) openQuickModal(card.dataset.name, card.dataset.details, card.dataset.family);
+    });
+    document.getElementById('modalClose').addEventListener('click', () => document.getElementById('profileModal').classList.remove('open'));
+    document.getElementById('modalCloseBtn').addEventListener('click', () => document.getElementById('profileModal').classList.remove('open'));
+    document.getElementById('modalInterestBtn').addEventListener('click', () => { document.getElementById('profileModal').classList.remove('open'); showToast('Family interest sent!'); });
+
+    // Hero Carousel
+    const HERO_SLIDES = [
+      { title: 'Where two families begin with trust.', sub: 'Curated Telugu, Tamil, Kannada & Malayalam matches across the US, UK, UAE, and India — verified by families with parent-moderated chat.' },
+      { title: 'Bring your parents into the chat.', sub: 'Private, elder-friendly family rooms make coordinating video introductions across Dallas, London, and Hyderabad effortless.' },
+      { title: 'Discreet matchmaking for VIP families.', sub: 'Work with a dedicated South Indian relationship manager for 36-Guna Jathakam matching and handpicked introductions.' }
+    ];
+    let slideIdx = 0, slideTimer;
+    function goSlide(n) {
+      slideIdx = (n + HERO_SLIDES.length) % HERO_SLIDES.length;
+      const t = document.getElementById('heroTitle'), s = document.getElementById('heroSub');
+      t.style.opacity = '0'; s.style.opacity = '0';
+      setTimeout(() => { t.textContent = HERO_SLIDES[slideIdx].title; s.textContent = HERO_SLIDES[slideIdx].sub; t.style.opacity = '1'; s.style.opacity = '1'; }, 180);
+      document.querySelectorAll('.carousel-slide').forEach((el, i) => el.classList.toggle('active', i === slideIdx));
+      document.querySelectorAll('.h-dot').forEach((el, i) => el.classList.toggle('active', i === slideIdx));
+    }
+    window.stepSlide = d => { clearInterval(slideTimer); goSlide(slideIdx + d); startCarousel(); };
+    window.goSlide = n => { clearInterval(slideTimer); goSlide(n); startCarousel(); };
+    function startCarousel() {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        slideTimer = setInterval(() => goSlide(slideIdx + 1), 5500);
+      }
+    }
+    const carEl = document.getElementById('heroCarousel');
+    if (carEl) { carEl.addEventListener('mouseenter', () => clearInterval(slideTimer)); carEl.addEventListener('mouseleave', startCarousel); }
+    startCarousel();
+
+    renderConnections(); renderChatList(); renderActiveChat();
+    if (window.location.hash) navigateTo(window.location.hash.replace('#', ''));
+  </script>
+</body>
+</html>
